@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трекер задач</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div><p class="eyebrow">Offline-first · Практическая №4.7</p><h1>Трекер задач</h1></div>
+      <span id="network" class="badge">Проверка сети</span>
+    </header>
+    <section class="panel sync-bar">
+      <div><strong>В очереди на отправку: <span id="queue-count">0</span></strong><p id="shell-state">Подготовка офлайн-режима…</p></div>
+      <button id="sync-now" type="button">Синхронизировать сейчас</button>
+    </section>
+    <section class="panel">
+      <h2>Новая задача</h2>
+      <form id="task-form">
+        <label class="title-field">Название<input id="title" name="title" required maxlength="150" placeholder="Введите название задачи"></label>
+        <label>Приоритет<select id="priority" name="priority"><option value="low">Низкий</option><option value="normal" selected>Обычный</option><option value="high">Высокий</option></select></label>
+        <button type="submit">Добавить</button>
+      </form>
+      <p id="form-error" role="alert" hidden></p>
+    </section>
+    <section class="panel"><h2>Задачи <span id="task-count" class="count">0</span></h2><ul id="tasks"></ul><p id="empty" hidden>Задач пока нет.</p></section>
+    <section class="panel"><h2>Лог синхронизации</h2><ul id="log" aria-live="polite"></ul></section>
+    <footer>IndexedDB · Outbox · Service Worker</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
